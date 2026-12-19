@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Choose delivery · Weekday Books</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="preload" as="font" href="/assets/book.woff2">
+  <script type="application/ld+json">{"@type":"Book","name":"Field Notes on Moss"}</script>
+</head>
+<body>
+  <header><a href="/basket">Back to basket</a></header>
+  <main class="container mx-auto grid grid-cols-1 gap-6 md:grid-cols-2">
+    <h1>Choose delivery</h1>
+    <aside class="flex flex-row gap-4 rounded-lg border border-neutral-100 p-6">
+      <img loading="lazy" width="100" height="150" src="/img/field-notes.png" alt="Field Notes on Moss">
+      <p>Paperback &middot; £14.50</p>
+      <button type="button" title="Remove"><svg aria-label="Remove book"><path d="M2 2 L12 12 M12 2 L2 12"/></svg></button>
+    </aside>
+    <form method="post" action="/orders/preview">
+      <input type="hidden" name="cart" value="synthetic-12">
+      <fieldset>
+        <legend>Address</legend>
+        <label for="town">Town</label>
+        <input id="town" name="town" autocomplete="address-level2" required>
+        <label for="postcode">Postcode</label>
+        <input id="postcode" name="postcode" autocomplete="postal-code" required>
+        <label for="delivery">Delivery service</label>
+        <select id="delivery" name="delivery"><option>Standard</option><option>Next day</option></select>
+        <label><input type="checkbox" name="gift"> Gift wrap</label>
+        <div hidden>Private campaign draft</div>
+      </fieldset>
+      <button class="w-full rounded bg-green-800 px-4 py-3 font-medium text-white" type="submit">Review order</button>
+    </form>
+  </main>
+  <script>document.querySelector("form").addEventListener("submit", () => {});</script>
+</body>
+</html>

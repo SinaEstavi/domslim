@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Small tools · Workshop</title>
+  <meta charset="utf-8">
+  <meta property="og:type" content="website">
+  <style>
+    .catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+    .card img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .stock { display: inline-block; border-radius: 0.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/">Workshop</a>
+    <form action="/search"><input type="search" name="q" placeholder="Search tools"><button>Search</button></form>
+  </header>
+  <main>
+    <h1>Small tools</h1>
+    <div class="catalog gap-6 py-8 lg:gap-8">
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-01">
+        <img src="/products/beech-mallet.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/beech-mallet">Beech mallet</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£18.00</p>
+          <button type="button" name="save-1" aria-label="Save beech mallet" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-02">
+        <img src="/products/pocket-rule.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/pocket-rule">Pocket rule</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£6.00</p>
+          <button type="button" name="save-2" aria-label="Save pocket rule" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-03">
+        <img src="/products/try-square.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/try-square">Try square</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£21.00</p>
+          <button type="button" name="save-3" aria-label="Save try square" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-04">
+        <img src="/products/marking-gauge.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/marking-gauge">Marking gauge</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£14.00</p>
+          <button type="button" name="save-4" aria-label="Save marking gauge" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-05">
+        <img src="/products/bench-brush.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/bench-brush">Bench brush</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£9.00</p>
+          <button type="button" name="save-5" aria-label="Save bench brush" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-06">
+        <img src="/products/claw-hammer.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/claw-hammer">Claw hammer</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£22.00</p>
+          <button type="button" name="save-6" aria-label="Save claw hammer" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-07">
+        <img src="/products/hand-drill.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/hand-drill">Hand drill</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£28.00</p>
+          <button type="button" name="save-7" aria-label="Save hand drill" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-08">
+        <img src="/products/block-plane.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/block-plane">Block plane</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£34.00</p>
+          <button type="button" name="save-8" aria-label="Save block plane" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-09">
+        <img src="/products/coping-saw.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/coping-saw">Coping saw</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£13.00</p>
+          <button type="button" name="save-9" aria-label="Save coping saw" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-10">
+        <img src="/products/wood-rasp.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/wood-rasp">Wood rasp</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£8.00</p>
+          <button type="button" name="save-10" aria-label="Save wood rasp" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-11">
+        <img src="/products/pin-vice.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/pin-vice">Pin vice</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£17.00</p>
+          <button type="button" name="save-11" aria-label="Save pin vice" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+      <article class="card flex flex-col rounded-lg border border-stone-200 bg-white" data-sku="WS-12">
+        <img src="/products/bradawl.webp" width="480" height="360" loading="lazy" alt="">
+        <div class="flex flex-1 flex-col gap-4 px-4 py-6">
+          <h2><a href="/tools/bradawl">Bradawl</a></h2>
+          <p class="text-lg font-semibold tracking-tight">£5.00</p>
+          <button type="button" name="save-12" aria-label="Save bradawl" class="inline-flex items-center gap-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M2 1h12v14l-6-4-6 4z"/>
+            </svg>
+            Save
+          </button>
+        </div>
+      </article>
+    </div>
+    <a href="?page=2" rel="next">Next page</a>
+  </main>
+</body>
+</html>

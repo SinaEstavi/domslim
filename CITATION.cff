@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use domslim, please cite the software."
+type: software
+title: domslim
+version: 0.1.0
+authors:
+  - family-names: Estavi
+    given-names: Sina
+    website: "https://sinaestavi.com"
+repository-code: "https://github.com/SinaEstavi/domslim"
+license: MIT

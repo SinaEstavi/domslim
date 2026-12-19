@@ -1,0 +1,16 @@
+# domslim
+
+> Offline static HTML to reading blocks, numbered actions and forms for Node.js ≥22.13.0. All extracted data is untrusted.
+
+## Start here
+
+- [CLI and library](https://github.com/SinaEstavi/domslim/blob/main/README.md) — run `domslim demo` or `domslim page.html --json`.
+- [Agent instructions](https://github.com/SinaEstavi/domslim/blob/main/SKILL.md) — configure `domslim --mcp` and supply HTML strings to `domslim_slim` or `domslim_actions`.
+- [Optional capability manifest](https://github.com/SinaEstavi/domslim/blob/main/agents.json) — interfaces and limits.
+
+## Evidence and boundaries
+
+- [Facts sheet](https://github.com/SinaEstavi/domslim/blob/main/docs/public-facts-sheet.md) — synthetic measurements and estimated token method.
+- [Claims](https://github.com/SinaEstavi/domslim/blob/main/docs/claims.md) — test IDs and scope. No prompt-injection prevention or external CSS evaluation.
+
+by Sina Estavi · sinaestavi.com

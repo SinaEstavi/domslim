@@ -1,0 +1,29 @@
+{
+  "description": "Optional capability manifest for domslim. This file is informational.",
+  "name": "domslim",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Sina Estavi",
+  "repository": "https://github.com/SinaEstavi/domslim",
+  "runtime": "node >=22.13.0",
+  "offline": true,
+  "skill": "./SKILL.md",
+  "cli": {
+    "command": "domslim",
+    "input": ["file", "stdin"],
+    "formats": ["agent", "json", "md"],
+    "demo": ["demo"],
+    "help": ["--help", "--json"]
+  },
+  "mcp": {
+    "transport": "stdio",
+    "command": "domslim",
+    "args": ["--mcp"],
+    "tools": ["domslim_slim", "domslim_actions"],
+    "requiredInput": { "html": "string" },
+    "maxInputBytes": 2097152,
+    "maxFrameBytes": 8388608
+  },
+  "trust": "untrusted_document",
+  "limitations": ["static HTML", "inline-styles-only", "heuristic token estimates", "no prompt-injection detection"]
+}
