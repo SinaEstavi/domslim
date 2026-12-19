@@ -62,11 +62,14 @@ test("C03 input and truncation policy, valid JSON and mandatory envelope", () =>
   assert.equal(run(["demo","--max-actions","1","--fail-on-truncate"]).status,1);
 });
 
-test("B03 five 5 MB adversarial inputs each below two seconds", t => {
+test("B03 5 MB adversarial inputs each below two seconds", t => {
   for (const [id,html] of [
     ["angles","<a".repeat(2500000)],
     ["depth","<div>".repeat(1000000)],
     ["unmatched","<div>".repeat(256) + "</x>".repeat(1250000)],
+    // 254 reaches the retained stack limit. 255 also exercises overflow.
+    ["scope","<div><template>" + "<b>".repeat(254) + "</div>".repeat(833334)],
+    ["scope-overflow","<div><template>" + "<b>".repeat(255) + "</div>".repeat(833334)],
     ["attribute",'<div data-x="' + "a".repeat(5000000) + '">x</div>'],
     ["comment","<!--" + "x".repeat(5000000)]]) {
     const start = performance.now();

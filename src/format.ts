@@ -5,9 +5,14 @@ import { DomslimError } from "./types.js";
 
 export type FormatOptions = Pick<Options, "envelope" | "envelopeId" | "metadata">;
 const quote = (s: string) => JSON.stringify(s);
+// Reserve bare bracketed references for action/form rows in both text formats.
+function blockLine(block: string) {
+  const rtl = block.startsWith("[dir=rtl] ") ? "[dir=rtl] " : "";
+  return rtl + block.slice(rtl.length).replace(/^(- |#{1,6} )?\[/gm, "$1\\[");
+}
 function actionLine(a: Action) {
   const parts = ["[" + a.ref + "]", a.tag === "input" ? a.type! : a.role, quote(a.name)];
-  if (a.href !== undefined) parts.push(a.href);
+  if (a.href !== undefined) parts.push(quote(a.href));
   if (a.fieldName) parts.push("name=" + quote(a.fieldName));
   if (a.value !== undefined) parts.push("value=" + quote(a.value));
   if (a.required) parts.push("required");
@@ -30,7 +35,7 @@ function hasMetadata(meta: Metadata) {
 function lines(r: SlimResult, md: boolean, metadata: boolean) {
   const rows: string[] = [];
   if (metadata && hasMetadata(r.meta)) rows.push("Metadata " + JSON.stringify(r.meta));
-  for (const block of r.blocks) rows.push(block);
+  for (const block of r.blocks) rows.push(blockLine(block));
   for (const a of r.actions) rows.push((md ? "- " : "") + actionLine(a));
   for (const f of r.forms) rows.push((md ? "- " : "") + formLine(f));
   return rows;
@@ -108,7 +113,7 @@ function budget(r: SlimResult, cfg: Settings, limit: number) {
     }
     return items.slice(0, n);
   }
-  r.blocks = prefix(r.blocks, s => s);
+  r.blocks = prefix(r.blocks, blockLine);
   r.actions = prefix(r.actions, a => (md ? "- " : "") + actionLine(a));
   r.forms = prefix(r.forms, f => (md ? "- " : "") + formLine(f));
 }

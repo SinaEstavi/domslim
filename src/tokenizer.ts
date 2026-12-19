@@ -27,6 +27,30 @@ function tagEnd(html: string, start: number): number {
   return -1;
 }
 
+function rawEnd(html: string, start: number, tag: string): number {
+  let state: "data" | "escaped" | "double" = "data";
+  for (let i = start; i < html.length; i++) {
+    if (state !== "data" && html[i] === ">" && html.startsWith("-->", i - 2)) {
+      state = "data";
+    }
+    if (html[i] !== "<") continue;
+    if (tag === "script" && state === "data" && html.startsWith("<!--", i)) {
+      state = "escaped";
+      continue;
+    }
+    const end = html[i + 1] === "/";
+    if (!end && state !== "escaped") continue;
+    const from = i + (end ? 2 : 1), after = from + tag.length;
+    if (!boundary(html[after]) || html.slice(from, after).toLowerCase() !== tag) continue;
+    // In double-escaped script data the first matching end tag only
+    // returns to escaped data. It cannot close the element.
+    if (!end) state = "double";
+    else if (state === "double") state = "escaped";
+    else return i;
+  }
+  return -1;
+}
+
 // Bounded lookahead (raw tag names <= 8), monotonic cursor, no whole-input lowercasing.
 export function* tokens(html: string, cfg: Settings): Generator<Token> {
   const n = html.length;
@@ -42,8 +66,16 @@ export function* tokens(html: string, cfg: Settings): Generator<Token> {
     const end = html[i + 1] === "/";
     const nameStart = i + (end ? 2 : 1);
     const declaration = html[i + 1] === "!" || html[i + 1] === "?";
-    if (!declaration && !/[A-Za-z]/.test(html[nameStart] ?? "")) { i++; continue; }
+    const letter = /[A-Za-z]/.test(html[nameStart] ?? "");
+    if (!declaration && !end && !letter) { i++; continue; }
     if (i > textStart) yield { kind: "text", text: html.slice(textStart, i) };
+    if (end && !letter) {
+      // Bogus comments end at the first '>', even inside quotes.
+      const close = html.indexOf(">", nameStart);
+      if (close < 0) return;
+      i = textStart = close + 1;
+      continue;
+    }
     if (declaration) {
       const comment = html.startsWith("<!--", i);
       const close = comment ? html.indexOf("-->", i + 4) : tagEnd(html, i + 2);
@@ -103,19 +135,12 @@ export function* tokens(html: string, cfg: Settings): Generator<Token> {
     if (i === n) return;
     i++;
     if (raw.has(tag)) {
-      const from = i;
-      while ((i = html.indexOf("</", i)) >= 0) {
-        const after = i + 2 + tag.length;
-        if (boundary(html[after]) && html.slice(i + 2, after).toLowerCase() === tag) {
-          const close = tagEnd(html, after);
-          if (close < 0) return;
-          if (tag === "script" || tag === "title") token.raw = html.slice(from, i);
-          i = close + 1;
-          break;
-        }
-        i += 2;
-      }
-      if (i < 0) return;
+      const end = rawEnd(html, i, tag);
+      if (end < 0) return;
+      const close = tagEnd(html, end + 2 + tag.length);
+      if (close < 0) return;
+      if (tag === "script" || tag === "title") token.raw = html.slice(i, end);
+      i = close + 1;
     }
     textStart = i;
     yield token;
@@ -125,6 +150,8 @@ export function* tokens(html: string, cfg: Settings): Generator<Token> {
 
 export function decodeBytes(bytes: Uint8Array, cfg: Settings, warnings: string[]): string {
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) return new TextDecoder().decode(bytes);
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
   const head = Buffer.from(bytes.subarray(0, 1024)).toString("latin1");
   for (const token of tokens(head, cfg)) {
     if (token.kind !== "start" || token.tag !== "meta") continue;
@@ -132,7 +159,12 @@ export function decodeBytes(bytes: Uint8Array, cfg: Settings, warnings: string[]
     const label = a.charset ?? (a["http-equiv"]?.trim().toLowerCase() === "content-type"
       ? /charset\s*=\s*["']?([^;\s"']+)/i.exec(a.content ?? "")?.[1] : undefined);
     if (!label) continue;
-    try { return new TextDecoder(label, { fatal: false }).decode(bytes); }
+    const name = label.trim().toLowerCase();
+    try {
+      const decoder = new TextDecoder(name === "x-user-defined" ? "windows-1252" : name);
+      if (decoder.encoding === "utf-16le" || decoder.encoding === "utf-16be") return new TextDecoder().decode(bytes);
+      return decoder.decode(bytes);
+    }
     catch { warnings.push("Unknown charset. Used UTF-8."); break; }
   }
   return new TextDecoder().decode(bytes);

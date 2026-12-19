@@ -14,6 +14,8 @@ export interface Element {
 }
 interface Frame {
   tag: string;
+  scope: number;
+  previous: number;
   node?: Element;
   counts?: Map<string, number>;
   summarySeen?: boolean;
@@ -28,6 +30,7 @@ export interface Tree {
 const closed = new Set(("area base br col embed hr img input link meta source track wbr " +
   "script style xmp iframe noembed noframes title textarea").split(" "));
 const ignored = new Set(["style", "xmp", "iframe", "noembed", "noframes"]);
+const scopes = new Set(["template", "noscript", "svg", "math", "datalist"]);
 const closesP = new Set(("p address article aside blockquote details div dl fieldset figure footer form " +
   "h1 h2 h3 h4 h5 h6 header hr main menu nav ol pre section table ul li dt dd").split(" "));
 const implied = new Map<string, [string[], string[]]>([
@@ -40,7 +43,11 @@ const implied = new Map<string, [string[], string[]]>([
 function suppressed(t: Start, parent: Frame, ctx: Context): boolean {
   const { attrs: a, tag } = t;
   if (!parent.node || t.incomplete || ignored.has(tag)) return true;
-  if (tag === "template" && !("shadowrootmode" in a)) return true;
+  if (tag === "template") {
+    const mode = a.shadowrootmode?.trim().toLowerCase();
+    if (mode !== "open" && mode !== "closed") return true;
+  }
+  if (tag === "datalist" || (tag === "dialog" && !("open" in a))) return true;
   if (tag === "noscript" && !ctx.cfg.keepNoscript) return true;
   if (parent.tag === "details" && !("open" in parent.node.a)) {
     if (tag !== "summary" || parent.summarySeen) return true;
@@ -57,27 +64,25 @@ function suppressed(t: Start, parent: Frame, ctx: Context): boolean {
 
 export function build(html: string, ctx: Context): Tree {
   const root: Element = { tag: "", a: {}, children: [], ordinal: 1, label: "", rtl: false };
-  const stack: Frame[] = [{ tag: "", node: root }];
-  // Count only retained open frames. The common unmatched-close case costs
-  // one map lookup, and each pushed frame is removed at most once.
+  const stack: Frame[] = [{ tag: "", node: root, scope: 0, previous: 0 }];
+  // Nearest open index per tag. Reject missing and out-of-scope closes
+  // before scanning, restoring the previous same-tag index on each pop.
   const open = new Map<string, number>();
   function popTo(targets: string[], until: string[] = []) {
-    if (!targets.some(tag => open.has(tag))) return;
-    for (let i = stack.length - 1; i > 0; i--) {
-      const { tag, node } = stack[i]!;
-      if (targets.includes(tag)) {
-        while (stack.length > i) {
-          const key = stack.pop()!.tag;
-          const count = open.get(key)! - 1;
-          if (count) open.set(key, count);
-          else open.delete(key);
-        }
-        return;
+    let target = 0;
+    for (const tag of targets) target = Math.max(target, open.get(tag) ?? 0);
+    if (!target || target < stack.at(-1)!.scope) return;
+    // Only implied closes need additional ancestor checks.
+    if (until.length) {
+      for (let i = stack.length - 1; i > target; i--) {
+        const { tag, node } = stack[i]!;
+        if (until.includes(tag) || (!node && stack[i - 1]!.node)) return;
       }
-      // A close inside a separate content scope cannot expose its remaining text.
-      if (tag === "template" || tag === "noscript" || tag === "svg" || tag === "math") return;
-      if (!node && stack[i - 1]!.node && until.length) return;
-      if (until.includes(tag)) return;
+    }
+    while (stack.length > target) {
+      const frame = stack.pop()!;
+      if (frame.previous) open.set(frame.tag, frame.previous);
+      else open.delete(frame.tag);
     }
   }
   const ids = new Map<string, Element | null>();
@@ -114,7 +119,8 @@ export function build(html: string, ctx: Context): Tree {
     const rule = implied.get(tag);
     if (rule) popTo(...rule);
     const parent = stack.at(-1)!;
-    const frame: Frame = { tag };
+    const scope = scopes.has(tag) || (tag === "dialog" && !("open" in a)) ? stack.length : parent.scope;
+    const frame: Frame = { tag, scope, previous: open.get(tag) ?? 0 };
     if (parent.node) {
       const counts = parent.counts ??= new Map();
       const ordinal = (counts.get(tag) ?? 0) + 1;
@@ -142,7 +148,7 @@ export function build(html: string, ctx: Context): Tree {
     if (!closed.has(tag) && !(foreign && t.selfClosing)) {
       if (stack.length <= 256) {
         stack.push(frame);
-        open.set(tag, (open.get(tag) ?? 0) + 1);
+        open.set(tag, stack.length - 1);
       } else {
         ctx.warn("Depth limit reached. Flattened descendants.", true);
         if (!frame.node || tag === "svg" || tag === "math" || tag === "details") {

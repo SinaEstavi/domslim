@@ -6,10 +6,11 @@ Run `npm test` after installing the pinned development tree. Test names begin wi
 | --- | --- |
 | Sina Estavi, MIT, ESM, Node ≥22.13.0, zero runtime npm dependencies, typed exports | [Package metadata](../package.json), [license](../LICENSE), C04, [library](../src/index.ts) |
 | Offline CLI, HTML string or byte input, no page execution or fetch, demo with reads limited to dist | C01, C04, P02, P06, M02, [CLI](../src/cli.ts), [MCP](../src/mcp.ts) |
-| Single forward token scan, lenient stack, raw/RCDATA, comments, void and implied closes | P01–P02, P07, B02–B03, [tokenizer](../src/tokenizer.ts), [stack](../src/tree.ts) |
-| Static visibility only, including templates, noscript, closed details, inline hiding, sr-only text and retained class names | P03–P04, P07 |
-| Core entities and charset selection, including replacement scalars and BOM | P05–P06, [character table](../src/entities.ts) |
+| Single forward token scan, lenient stack, raw/RCDATA, script double escapes, bogus comments, void and scoped closes | P01–P02, P07, B02–B03, [tokenizer](../src/tokenizer.ts), [stack](../src/tree.ts) |
+| Static visibility only, including shadow modes, noscript, datalists, closed dialogs and details, inline hiding, sr-only text and retained class names | P03–P04, P07 |
+| Core entities and charset selection, including replacement scalars, meta overrides and BOM priority | P05–P06, [character table](../src/entities.ts) |
 | Untrusted framing, delimiter escaping, ANSI and bidi filtering, preserved joiners and RTL, visible page instructions can remain | S01, C03–C04, P07, [synthetic demo](../src/demo.ts) |
+| Escaped block prefixes in agent and Markdown, quoted hrefs, Unicode line separator normalization | S04–S05, M01, [formatter](../src/format.ts) |
 | Redaction defaults, display caps, URL treatment, no blanket secret removal | S02–S03, C01, [text filtering](../src/text.ts), [action extraction](../src/actions.ts) |
 | Numbered controls, bounded names, role support, selector hints, fields and option lists | A01–A03, A05, P03, [actions](../src/actions.ts), [form association](../src/extract.ts) |
 | Metadata, OG allowlist, JSON-LD warning and size or depth limits | A04, P06, [metadata](../src/metadata.ts) |

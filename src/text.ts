@@ -29,7 +29,8 @@ export function escapeMarkers(text: string): string {
   return text.replace(/<<</g, "‹‹‹").replace(/>>>/g, "›››");
 }
 export function clean(text: string): string {
-  const visible = text.replace(/[\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\u{e0000}-\u{e007f}]+/gu, "");
+  const visible = text.replace(/[\u00ad\u061c\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\ufff9-\ufffb\u{e0000}-\u{e007f}\u{e0100}-\u{e01ef}]+/gu, "")
+    .replace(/[\u2028\u2029]/g, " ");
   return escapeMarkers(stripAnsi(visible).replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]+/g, "").toWellFormed());
 }
 export function compact(text: string): string {

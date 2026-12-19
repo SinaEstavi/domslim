@@ -15,10 +15,10 @@ Node v26.7.0 · darwin/arm64 · default agent · 10 warm-ups + 51 measured calls
 
 | Synthetic HTML | Bytes in → out | Chars in → out | Est. tokens in → out | Median ms |
 | --- | ---: | ---: | ---: | ---: |
-| article-rtl.html | 1194 → 687 | 960 → 489 | 336 → 203 | 0.104 |
-| catalog.html | 9598 → 1648 | 9585 → 1636 | 2402 → 414 | 0.285 |
-| checkout.html | 1802 → 617 | 1800 → 615 | 451 → 155 | 0.093 |
-| tiny.html | 22 → 114 | 22 → 114 | 6 → 29 | 0.007 |
+| article-rtl.html | 1194 → 691 | 960 → 493 | 336 → 204 | 0.093 |
+| catalog.html | 9598 → 1676 | 9585 → 1664 | 2402 → 421 | 0.268 |
+| checkout.html | 1802 → 619 | 1800 → 617 | 451 → 156 | 0.088 |
+| tiny.html | 22 → 114 | 22 → 114 | 6 → 29 | 0.008 |
 <!-- /bench -->
 
 Bytes use UTF-8 for these fixtures. Chars count Unicode code points. The estimates use `ceil(ASCII_or_Latin / 4 + other / 1.5)`. The byte reduction in `stats` is zero for empty input and otherwise `1 - outputBytes / inputBytes`. Framing can make small pages larger. No model tokenizer, network time, cold startup or real-site sample is measured. Timings vary by machine and run.

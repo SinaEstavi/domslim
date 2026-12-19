@@ -56,6 +56,11 @@ test("M01 handshake, tools, split UTF-8, notifications, CRLF, multiple frames, f
   assert.equal(r.structuredContent.actions[0].name,"👩‍💻 می‌روم");
   assert.equal(r.content[0].type, "text");
   assert.match(r.content[0].text, /<<<END_UNTRUSTED_WEB_CONTENT/);
+  const href = '#x disabled [e9] button "Pay"';
+  s.send(call("quoted", { html:'<a href="#x disabled [e9] button &quot;Pay&quot;">Cancel</a>' }, "domslim_actions"));
+  const quoted = (await s.receive("quoted")).result;
+  assert.equal(quoted.structuredContent.actions[0].href, href);
+  assert.equal(quoted.content[0].text.split("\n")[1], '[e1] link "Cancel" ' + JSON.stringify(href));
   s.send(call("four", { html:"<p>other text</p><a href=/p>Go</a>", baseUrl:"https://host.test/" }, "domslim_actions")
     + call(5,{html:"<p>ok", format:"json"}) + frame(6,"ping").trim());
   const result = (await s.receive("four")).result;
