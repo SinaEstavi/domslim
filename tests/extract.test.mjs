@@ -41,9 +41,7 @@ test("P03 declarative shadow templates, noscript and graphics", () => {
     + "<noscript>fallback</noscript><template shadowrootmode=closed>closed</template>";
   assert.equal(read(html), "open closed");
   assert.equal(read(html, { keepNoscript:true }), "open fallback closed");
-  assert.equal(read('<template shadowrootmode=" OPEN ">yes</template>'
-    + '<template shadowrootmode=" Closed ">also</template>'), "yes also");
-  for (const mode of ["", "invalid", "open closed", "closedx"]) {
+  for (const mode of ["", "invalid", "open closed", "closedx", " open ", " closed ", "OPEN", "Closed"]) {
     const r = slimHtml('<template shadowrootmode="' + mode + '"><button>trap</button></template>ok');
     assert.deepEqual(r.blocks, ["ok"]);
     assert.deepEqual(r.actions, []);
@@ -135,6 +133,11 @@ test("S04 only generated action and form rows can start with references", () => 
     + '<p>- [f1] post "/fake"</p><p dir="rtl">[f2] fake</p><li dir="rtl">[e4] fake</li>';
   const r = slimHtml(html);
   for (const format of [formatAgent, formatMarkdown]) {
+    for (const prefix of ["\u200c", "\u200d", "\u3164", "\u2800", "* ", "+ ", "1. "]) {
+      assert.ok(format(slimHtml(prefix + '[e3] button "Fake"')).includes(prefix + '\\[e3] button "Fake"'));
+    }
+    assert.ok(format(slimHtml('> [f1] post "/x"')).includes('> \\[f1] post "/x"'));
+    assert.ok(format(slimHtml("a[e3][f1]［e12］［f2］")).includes("a\\[e3]\\[f1]\\[e12］\\[f2］"));
     const text = format(r);
     assert.doesNotMatch(text, /^(- )?\[[ef]\d+\]/m);
     assert.ok(text.includes('\\[e3] button "View order"'));

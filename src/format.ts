@@ -7,8 +7,7 @@ export type FormatOptions = Pick<Options, "envelope" | "envelopeId" | "metadata"
 const quote = (s: string) => JSON.stringify(s);
 // Reserve bare bracketed references for action/form rows in both text formats.
 function blockLine(block: string) {
-  const rtl = block.startsWith("[dir=rtl] ") ? "[dir=rtl] " : "";
-  return rtl + block.slice(rtl.length).replace(/^(- |#{1,6} )?\[/gm, "$1\\[");
+  return block.replace(/\[(?=[ef]\d+\])/g, "\\[").replace(/［(?=[ef]\d+］)/g, "\\[");
 }
 function actionLine(a: Action) {
   const parts = ["[" + a.ref + "]", a.tag === "input" ? a.type! : a.role, quote(a.name)];

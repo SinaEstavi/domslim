@@ -44,7 +44,7 @@ function suppressed(t: Start, parent: Frame, ctx: Context): boolean {
   const { attrs: a, tag } = t;
   if (!parent.node || t.incomplete || ignored.has(tag)) return true;
   if (tag === "template") {
-    const mode = a.shadowrootmode?.trim().toLowerCase();
+    const mode = a.shadowrootmode;
     if (mode !== "open" && mode !== "closed") return true;
   }
   if (tag === "datalist" || (tag === "dialog" && !("open" in a))) return true;
