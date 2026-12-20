@@ -131,4 +131,16 @@ Characters are Unicode code points. `script-heuristic-v1` estimates tokens as `c
 
 [Claim evidence](docs/claims.md) · [Facts sheet](docs/public-facts-sheet.md) · [Agent skill](SKILL.md) · [MIT](LICENSE)
 
-by Sina Estavi · sinaestavi.com
+---
+
+## Companion Lab, Browser Tool & Podcast
+
+![domslim architecture blueprint](docs/architecture-blueprint.webp)
+
+- **7-Asset Learning Hub (video explainer, 13-slide deck, quiz, flashcards & study guide):** [sinaestavi.com/lab/domslim/](https://sinaestavi.com/lab/domslim/)
+- **Zero-Backend Browser Tool (HTML slimmer & action-map inspector, strict `connect-src 'none'`):** [sinaestavi.com/lab/tools/dom-slim/](https://sinaestavi.com/lab/tools/dom-slim/)
+- **Engineering Monograph (Paper #12):** [English](https://sinaestavi.com/lab/research/bounded-static-html-extraction-for-agents/) · [Persian (فارسی)](https://sinaestavi.com/lab/fa/research/bounded-static-html-extraction-for-agents/)
+- **Podcast Deep Dive:** [English Episode #7](https://sinaestavi.com/podcast/bounded-static-html-extraction-for-agents/)
+- **Standalone Agent Skill:** [sinaestavi.com/lab/skills/domslim.md](https://sinaestavi.com/lab/skills/domslim.md)
+
+*by Sina Estavi · [sinaestavi.com](https://sinaestavi.com/)*
