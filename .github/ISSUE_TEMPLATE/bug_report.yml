@@ -1,0 +1,24 @@
+name: Bug Report / Extraction Mismatch
+description: Report a crash, missing action/form control, or unexpected HTML extraction output
+labels: ["bug", "triage"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Tool & Runtime Version
+      placeholder: "e.g. domslim v0.1.0 · Node 22.14.0 · macOS 15"
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Synthetic Reproduction (No real credentials or private HTML!)
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Output
+    validations:
+      required: true
