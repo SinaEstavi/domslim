@@ -7,15 +7,16 @@
   "author": "Sina Estavi",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SinaEstavi/domslim.git"
+    "url": "git+https://github.com/SinaEstavi/domslim.git"
   },
-  "homepage": "https://sinaestavi.com/lab/",
+  "homepage": "https://github.com/SinaEstavi/domslim#readme",
   "bugs": {
     "url": "https://github.com/SinaEstavi/domslim/issues"
   },
   "keywords": [
     "html",
     "dom",
+    "html-parser",
     "llm",
     "coding-agent",
     "mcp",
@@ -23,6 +24,7 @@
     "action-map",
     "token-budget",
     "web-agent",
+    "rtl",
     "zero-dependencies"
   ],
   "engines": {
@@ -42,10 +44,12 @@
   "files": [
     "dist",
     "bench",
-    "docs",
+    "docs/claims.md",
+    "docs/public-facts-sheet.md",
     "fixtures",
     "LICENSE",
     "README.md",
+    "SECURITY.md",
     "SKILL.md",
     "agents.json",
     "llms.txt",
