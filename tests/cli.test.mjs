@@ -92,7 +92,9 @@ test("C04 offline npm pack, ESM consumer, permission-restricted demo", { timeout
     assert.equal(r.status,0, r.stderr || r.error?.message);
     return r.stdout;
   };
-  const [pack] = JSON.parse(exec("npm",["pack","--offline","--json","--ignore-scripts","--pack-destination",tmp],process.cwd()));
+  const parsed = JSON.parse(exec("npm",["pack","--offline","--json","--ignore-scripts","--pack-destination",tmp],process.cwd()));
+  const pack = Array.isArray(parsed) ? parsed[0] : parsed;
+  assert.ok(pack && typeof pack.filename === "string");
   for (const required of ["dist/index.d.ts","dist/cli.js","README.md","SKILL.md","agents.json","llms.txt",
     "CITATION.cff","CHANGELOG.md","docs/claims.md","docs/public-facts-sheet.md","bench/run.mjs","fixtures/tiny.html"]) {
     assert.ok(pack.files.some(f => f.path === required),required);
